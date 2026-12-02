@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoyaltyOS | Rewards Intelligence</title><link rel="stylesheet" href="/static/styles.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><aside class="sidebar"><div class="brand"><span class="brand-icon">✦</span><div><b>LoyaltyOS</b><small>REWARDS INTELLIGENCE</small></div></div><nav><a class="active" href="#dashboard">▦ &nbsp; Dashboard</a><a href="#members">♙ &nbsp; Members</a><a href="#tiers">◇ &nbsp; Tiers</a><a href="#points">◉ &nbsp; Points Ledger</a><a href="#rewards">♧ &nbsp; Rewards Catalog</a><a href="#offers">✉ &nbsp; Offers & AI</a><a href="#segments">◫ &nbsp; Segments</a><a href="#analytics">⌁ &nbsp; Analytics</a></nav><div class="sidebar-foot"><div class="avatar">LM</div><div><b>Loyalty Manager</b><small>Workspace access</small></div></div></aside>
+<main><header><div><p class="eyebrow">RETAIL / CUSTOMER INTELLIGENCE</p><h1>Good afternoon, Loyalty Team</h1><p class="muted">Here’s what’s happening across your loyalty ecosystem.</p></div><div class="header-right"><span class="live-dot"></span> SYSTEM LIVE <button class="primary" onclick="loadAll()">↻ Refresh data</button></div></header>
+<section id="dashboard"><div class="section-head"><div><h2>Overview</h2><p class="muted">Program performance at a glance</p></div><span class="pill">● Last 30 days</span></div><div class="metrics"><div class="metric"><span>Total members</span><strong id="total">—</strong><small class="positive">↑ Growing member base</small></div><div class="metric"><span>Active members</span><strong id="active">—</strong><small class="positive">Engaged members</small></div><div class="metric"><span>Points outstanding</span><strong id="points">—</strong><small>Points liability</small></div><div class="metric"><span>Average member LTV</span><strong id="ltv">—</strong><small class="positive">Lifetime value</small></div></div>
+<div class="grid2"><div class="panel"><div class="panel-head"><div><h3>Tier distribution</h3><p class="muted">Member distribution by loyalty tier</p></div></div><canvas id="tierChart" height="190"></canvas></div><div class="panel"><div class="panel-head"><div><h3>Member segments</h3><p class="muted">Behavior-based customer groups</p></div></div><canvas id="segmentChart" height="190"></canvas></div></div>
+<div class="grid3"><div class="metric compact"><span>Repeat purchase rate</span><strong id="repeat">—</strong><small>Illustrative demo KPI</small></div><div class="metric compact"><span>Redemption engagement</span><strong id="redemption">—</strong><small>Illustrative demo KPI</small></div><div class="metric compact"><span>Program ROI</span><strong id="roi">—</strong><small>Illustrative synthetic estimate</small></div></div></section>
+<section id="members"><div class="section-head"><div><h2>Member directory</h2><p class="muted">Explore member profiles and loyalty value</p></div></div><div class="panel"><div class="toolbar"><input id="search" placeholder="Search name or member ID..." oninput="loadMembers()"><select id="segmentFilter" onchange="loadMembers()"><option value="">All segments</option><option>Champions</option><option>Loyal</option><option>Potential Loyalist</option><option>New</option><option>At-Risk</option><option>Hibernating</option><option>Price Sensitive</option><option>Cannot Lose Them</option></select></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>TIER</th><th>SEGMENT</th><th>POINTS</th><th>LIFETIME VALUE</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div></div></section>
+<section id="memberProfile" style="display:none">
+    <div class="section-head">
+        <div>
+            <h2>Member Profile</h2>
+            <p class="muted">Customer details and loyalty activity</p>
+        </div>
+        <button class="primary" onclick="closeMemberProfile()">
+            Back to Members
+        </button>
+    </div>
+
+    <div class="grid2">
+        <div class="metric">
+            <span>Member Name</span>
+            <strong id="profileName">—</strong>
+            <small id="profileId">—</small>
+        </div>
+        <div class="metric">
+            <span>Location</span>
+            <strong id="profileCity">—</strong>
+            <small id="profileEmail">—</small>
+        </div>
+        <div class="metric">
+            <span>Loyalty Tier</span>
+            <strong id="profileTier">—</strong>
+            <small id="profileSegment">—</small>
+        </div>
+        <div class="metric">
+            <span>Points Balance</span>
+            <strong id="profilePoints">—</strong>
+            <small>Available points</small>
+        </div>
+        <div class="metric">
+            <span>Lifetime Value</span>
+            <strong id="profileLTV">—</strong>
+            <small>Customer value</small>
+        </div>
+        <div class="metric">
+            <span>Preferred Category</span>
+            <strong id="profileCategory">—</strong>
+            <small id="profileJoined">—</small>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Recent Purchases</h3>
+        <div id="profileTransactions"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Points History</h3>
+        <div id="profileLedger"></div>
+    </div>
+</section>
+<section id="tiers"><div class="section-head"><div><h2>Tier program</h2><p class="muted">Five-tier loyalty structure and earn multipliers</p></div></div><div class="tier-grid"><div class="tier-card bronze"><b>Bronze</b><strong>1.0×</strong><small>Base earn rate</small></div><div class="tier-card silver"><b>Silver</b><strong>1.1×</strong><small>10% bonus points</small></div><div class="tier-card gold"><b>Gold</b><strong>1.25×</strong><small>25% bonus points</small></div><div class="tier-card platinum"><b>Platinum</b><strong>1.5×</strong><small>50% bonus points</small></div><div class="tier-card diamond"><b>Diamond</b><strong>2.0×</strong><small>Double points</small></div></div><p class="note">Demo policy: this starter applies tier-based earn multipliers. Rolling 12-month qualification and grace-period downgrade workflows are documented extension points.</p></section>
+<section id="points"><div class="section-head"><div><h2>Live purchase simulator</h2><p class="muted">Record a purchase and see points credited immediately</p></div></div><div class="panel form-panel"><div class="form-grid"><label>Member ID<input id="purchaseMember" value="M00001"></label><label>Purchase amount (₹)<input id="purchaseAmount" type="number" min="1" value="1250"></label><label>Category<select id="purchaseCategory"><option>Fashion</option><option>Electronics</option><option>Beauty</option><option>Home</option><option>Grocery</option><option>Sports</option></select></label><label>Channel<select id="purchaseChannel"><option>Online</option><option>Store</option><option>App</option></select></label></div><button class="primary" onclick="simulatePurchase()">＋ Record purchase</button><div id="purchaseResult" class="result"></div></div><div class="panel"><h3>Recent member ledger</h3><p class="muted">Select a member ID above and view recent events after purchase.</p><div id="ledgerRows" class="ledger-list"></div></div></section>
+<section id="ledger">
+    <div class="section-head">
+        <div>
+            <h2>Points Ledger</h2>
+            <p class="muted">Track customer points earned and redeemed</p>
+        </div>
+    </div>
+
+    <div class="panel form-panel">
+        <label>
+            Member ID
+            <input id="ledgerMember" value="M00244">
+        </label>
+
+        <button class="primary" onclick="loadLedger()">
+            View Points History
+        </button>
+
+        <div id="ledgerHistory" class="ledger-list"></div>
+    </div>
+</section><section id="rewards"><div class="section-head"><div><h2>Rewards catalog</h2><p class="muted">Available rewards matched to member point balances</p></div></div><div id="rewardGrid" class="reward-grid"></div></section>
+<section id="offers"><div class="section-head"><div><h2>AI offer studio</h2><p class="muted">Draft a personalized loyalty message using member context</p></div></div><div class="panel form-panel"><label>Member ID<input id="offerMember" value="M00001"></label><button class="primary" onclick="generateOffer()">✦ Generate personalized offer</button><div id="offerResult" class="offer-result">Your generated offer will appear here.</div></div></section>
+<section id="segments"><div class="section-head"><div><h2>Customer segments</h2><p class="muted">RFM-inspired business segments in the demo dataset</p></div></div><div id="segmentGrid" class="segment-grid"></div></section>
+<section id="analytics"><div class="section-head"><div><h2>Analytics & governance</h2><p class="muted">Program metrics, auditability and next steps</p></div></div><div class="grid2"><div class="panel"><h3>Program health</h3><p>Use this workspace to monitor active members, points liability, member value and segment mix.</p><p class="note">ROI, repeat purchase and redemption KPIs currently use illustrative synthetic values. Replace with measured outcomes before reporting business impact.</p></div><div class="panel"><h3>Controls</h3><ul class="control-list"><li>Append-only earn ledger</li><li>Purchase events recorded in audit log</li><li>Reward recommendations respect points and stock</li><li>GenAI fallback available without API key</li><li>Member email addresses are synthetic demo data</li></ul></div></div></section>
+<footer>LOYALTYOS · CUSTOMER REWARDS INTELLIGENCE <span>DEMO WORKSPACE · SYNTHETIC DATA</span></footer></main><script src="/static/app.js"></script></body></html>

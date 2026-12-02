@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+models/*.joblib
+database/*.db
+output/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.log
+.vscode/
+.DS_Store
+
+# Exclude the oversized LTV model (728 MB)
+models/ltv_model.joblib
